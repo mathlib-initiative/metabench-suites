@@ -1,0 +1,138 @@
+Mathlib:   leanprover-community/mathlib4@master, commit d05de0a6ce644787322e0bea356e36dc9718d940
+MetaBench: commit 441aac67f003ebeacfefecdec0abf86daa1a7c76
+Lean:      leanprover/lean4:v4.37.0-rc2
+Date:      2026-12-03 14:44 UTC
+Runner:    aarch64, Neoverse-N2
+
+sqrt/2/bits30:
+phase     kHB       min…max    ms     min…max  Minstr         min…max
+goal    24.18   24.15…24.22  3.11   3.09…3.20   7.092     7.072…7.120
+proof  329.63 329.55…329.67 22.43 22.10…22.62  90.222   90.145…90.354
+kernel  48.06   48.06…48.06  5.83   5.81…5.89  30.475   30.454…30.500
+total  401.88 401.78…401.89 31.33 31.18…31.63 127.798 127.726…127.960
+proof term: 221 nodes, kernel 26389 ns/node
+
+proof heads                                 count
+OfNat.ofNat                                     5
+instOfNatNat                                    4
+Inclusion.IntervalDyadicReal.scientific         2
+Inclusion.IntervalDyadicReal.scientific_mem     2
+AddGroupWithOne.toAddMonoidWithOne              1
+
+kernel unfolds count
+Bool.rec         308
+Nat.rec          250
+Int.casesOn      108
+Int.rec          104
+Add.add           59
+
+sqrt/2/bits100:
+phase     kHB       min…max    ms     min…max  Minstr         min…max
+goal    24.19   24.11…24.23  3.15   3.10…3.19   7.062     7.055…7.078
+proof  324.65 324.65…324.75 22.53 22.43…22.69  88.544   88.097…88.573
+kernel  66.46   66.46…66.46  7.94   7.79…8.09  43.310   43.276…43.336
+total  415.31 415.23…415.41 33.62 33.47…33.81 138.942 138.428…138.949
+proof term: 221 nodes, kernel 35924 ns/node
+
+proof heads                                 count
+OfNat.ofNat                                     5
+instOfNatNat                                    4
+Inclusion.IntervalDyadicReal.scientific         2
+Inclusion.IntervalDyadicReal.scientific_mem     2
+AddGroupWithOne.toAddMonoidWithOne              1
+
+kernel unfolds count
+Bool.rec         606
+Nat.rec          542
+Int.casesOn      115
+Int.rec          112
+Add.add           62
+
+sqrt/2/bits1000:
+phase     kHB       min…max    ms     min…max  Minstr         min…max
+goal    24.20   24.16…24.20  3.33   3.28…3.42   7.087     7.079…7.118
+proof  324.67 324.61…324.73 23.36 22.81…23.84  88.418   88.341…88.797
+kernel 278.33 278.33…278.33 35.19 34.87…35.60 195.250 195.243…195.266
+total  627.17 627.10…627.26 62.17 61.27…62.43 290.792 290.664…291.142
+proof term: 221 nodes, kernel 159227 ns/node
+
+proof heads                                 count
+OfNat.ofNat                                     5
+instOfNatNat                                    4
+Inclusion.IntervalDyadicReal.scientific         2
+Inclusion.IntervalDyadicReal.scientific_mem     2
+AddGroupWithOne.toAddMonoidWithOne              1
+
+kernel unfolds count
+Bool.rec        4248
+Nat.rec         4166
+Int.casesOn      115
+Int.rec          112
+Bool.casesOn      70
+
+sqrt/2/bits3000:
+phase      kHB         min…max     ms       min…max  Minstr         min…max
+goal     24.14     24.11…24.16   3.45     3.32…3.50   7.127     7.116…7.182
+proof   324.63   324.48…324.80  23.25   22.66…23.61  88.630   88.439…88.854
+kernel  743.83   743.83…743.83 112.77 109.28…116.75 562.237 562.211…562.261
+total  1092.61 1092.42…1092.79 139.64 135.26…143.21 658.019 657.816…658.199
+proof term: 221 nodes, kernel 510259 ns/node
+
+proof heads                                 count
+OfNat.ofNat                                     5
+instOfNatNat                                    4
+Inclusion.IntervalDyadicReal.scientific         2
+Inclusion.IntervalDyadicReal.scientific_mem     2
+AddGroupWithOne.toAddMonoidWithOne              1
+
+kernel unfolds count
+Bool.rec       12344
+Nat.rec        12214
+Int.casesOn       94
+Int.rec           92
+Bool.casesOn      70
+
+sqrt/0.1/bits1000:
+phase     kHB       min…max    ms     min…max  Minstr         min…max
+goal    21.19   21.13…21.25  3.01   2.99…3.08   6.271     6.254…6.286
+proof  305.21 305.17…305.25 21.43 21.24…22.24  82.337   82.290…82.754
+kernel 274.93 274.93…274.93 34.35 34.31…35.32 193.121 193.108…193.139
+total  601.32 601.30…601.39 59.21 58.55…59.66 281.739 281.666…282.120
+proof term: 200 nodes, kernel 171750 ns/node
+
+proof heads                                 count
+Inclusion.IntervalDyadicReal.scientific         3
+Inclusion.IntervalDyadicReal.scientific_mem     3
+OfNat.ofNat                                     2
+OfScientific.ofScientific                       2
+instOfNatNat                                    2
+
+kernel unfolds count
+Bool.rec        4243
+Nat.rec         4154
+Int.casesOn      110
+Int.rec          109
+Bool.casesOn      70
+
+sqrt/icc_2_3/bits1000:
+phase     kHB       min…max    ms     min…max  Minstr         min…max
+goal    57.92   57.90…58.00  7.25   7.06…7.31  17.380   17.343…17.422
+proof  352.89 352.85…352.97 28.45 28.24…29.26  99.844  99.748…103.235
+kernel 283.53 283.53…283.53 37.26 36.61…38.82 198.428 198.402…198.434
+total  694.36 694.28…694.42 72.83 72.46…75.15 315.688 315.522…319.037
+proof term: 324 nodes, kernel 115007 ns/node
+
+proof heads                                 count
+OfNat.ofNat                                     7
+instOfNatNat                                    5
+Inclusion.IntervalDyadicReal.scientific         3
+Inclusion.IntervalDyadicReal.scientific_mem     3
+Membership.mem                                  3
+
+kernel unfolds count
+Bool.rec        4271
+Nat.rec         4183
+Int.casesOn      124
+Int.rec          124
+Add.add           78
+
