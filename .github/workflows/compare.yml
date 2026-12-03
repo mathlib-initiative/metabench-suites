@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       suite:
-        description: A comma-separated list of suites to run (e.g. Det,Rank). Set to empty to run all suites.
+        description: A comma-separated list of suites to run (e.g. Det,Rank,Interval/Exp). Set to empty to run all suites.
         default: ''
       base_mathlib_repo:
         description: Base Mathlib repository, as owner/name
@@ -64,8 +64,8 @@ jobs:
           # Running all suites leaves out those marked `-- MetaBench CI exclude: #<PR>`, which need that
           # PR's code.
           if [ -z "$names" ]; then
-            names=$(for suite in suites/*.lean; do
-              grep -q '^-- MetaBench CI exclude:' "$suite" || basename -s .lean "$suite"
+            names=$(for suite in $(find suites -name '*.lean' | sort); do
+              grep -q '^-- MetaBench CI exclude:' "$suite" || { suite=${suite#suites/}; echo "${suite%.lean}"; }
             done | xargs)
           fi
           for name in $names; do
@@ -152,6 +152,7 @@ jobs:
             # A suite whose imports do not resolve on this side (e.g. a module that only the head adds)
             # is skipped there, and the report shows it without results.
             for name in $SUITES; do
+              mkdir -p "$(dirname "$OUT/$side/$name")"
               if imports=$(METABENCH=metabench ./imports.sh --in mathlib mathlib shared "suites/$name.lean" \
                   2> "$OUT/$side/$name.txt"); then
                 files="$files $imports"
