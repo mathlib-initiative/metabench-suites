@@ -41,7 +41,7 @@ jobs:
       - name: Choose the suites
         run: |
           suites=""
-          for suite in suites/*.lean; do
+          for suite in $(find suites -name '*.lean' | sort); do
             pr=$(sed -n 's/^-- MetaBench CI exclude: *//p' "$suite" | head -n 1)
             if [ -n "$pr" ]; then
               echo "::notice file=$suite::skipped, its code is in the open Mathlib PR $pr"

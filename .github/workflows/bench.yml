@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       suite:
-        description: A comma-separated list of suites to run (e.g. Det,Rank). Set to empty to run all suites.
+        description: A comma-separated list of suites to run (e.g. Det,Rank,Interval/Exp). Set to empty to run all suites.
         default: ''
       mathlib_repo:
         description: Mathlib repository, as owner/name
@@ -45,8 +45,8 @@ jobs:
           # Running all suites leaves out those marked `-- MetaBench CI exclude: #<PR>`, which need that
           # PR's code.
           if [ -z "$names" ]; then
-            names=$(for suite in suites/*.lean; do
-              grep -q '^-- MetaBench CI exclude:' "$suite" || basename -s .lean "$suite"
+            names=$(for suite in $(find suites -name '*.lean' | sort); do
+              grep -q '^-- MetaBench CI exclude:' "$suite" || { suite=${suite#suites/}; echo "${suite%.lean}"; }
             done | xargs)
           fi
           for name in $names; do
@@ -89,8 +89,8 @@ jobs:
         run: |
           tag="$MATHLIB $(git -C mathlib rev-parse --short=10 HEAD)"
           echo "TAG=$tag" >> "$GITHUB_ENV"
-          mkdir -p results
           for name in $SUITES; do
+            mkdir -p "$(dirname "results/$name")"
             rm -f "results/$name.jsonl"
             {
               echo "Mathlib:   $MATHLIB, commit $(git -C mathlib rev-parse HEAD)"
