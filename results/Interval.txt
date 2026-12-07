@@ -1,16 +1,16 @@
-Mathlib:   leanprover-community/mathlib4@master, commit d05de0a6ce644787322e0bea356e36dc9718d940
+Mathlib:   leanprover-community/mathlib4@master, commit 22722ddbd2e0e2cc549ea65e6de6007ccc22644d
 MetaBench: commit 441aac67f003ebeacfefecdec0abf86daa1a7c76
 Lean:      leanprover/lean4:v4.37.0-rc2
-Date:      2026-12-03 14:43 UTC
+Date:      2026-12-07 07:27 UTC
 Runner:    aarch64, Neoverse-N2
 
 exp/1/bits100:
 phase     kHB       min…max    ms     min…max Minstr       min…max
-goal     4.85     4.84…4.85  0.94   0.89…0.96  1.422   1.420…1.438
-proof   83.88   83.82…83.89  8.40   8.29…8.60 26.614 26.593…26.665
-kernel 103.04 103.04…103.04 11.25 11.16…11.53 63.152 63.037…63.160
-total  191.76 191.71…191.77 20.74 20.38…20.95 91.181 91.096…91.236
-proof term: 91 nodes, kernel 123621 ns/node
+goal     4.85     4.84…4.85  1.06   1.00…1.18  1.426   1.420…1.451
+proof   83.88   83.82…83.89  9.64   8.50…9.95 26.610 26.587…26.640
+kernel 103.04 103.04…103.04 12.80 12.37…13.11 63.148 63.043…63.157
+total  191.76 191.71…191.77 23.57 21.86…24.03 91.177 91.097…91.209
+proof term: 91 nodes, kernel 140625 ns/node
 
 proof heads            count
 OfNat.ofNat                2
@@ -28,11 +28,11 @@ Int.add.match_1   148
 
 exp/1/bits1000:
 phase     kHB       min…max    ms     min…max  Minstr         min…max
-goal     5.65     5.65…5.65  1.11   1.10…1.14   2.761     2.759…2.776
-proof   80.94   80.83…80.96  8.57   8.44…8.72  27.277   27.185…27.419
-kernel 255.13 255.13…255.13 28.39 27.84…28.85 155.797 155.708…155.874
-total  341.72 341.61…341.73 38.07 37.39…38.53 185.820 185.670…185.976
-proof term: 91 nodes, kernel 311931 ns/node
+goal     5.65     5.65…5.65  1.06   1.02…1.07   2.762     2.755…2.778
+proof   80.94   80.83…80.96  8.28   8.06…8.36  27.266   27.184…27.369
+kernel 255.13 255.13…255.13 27.45 26.92…28.31 155.794 155.697…155.840
+total  341.72 341.61…341.73 36.68 36.17…37.72 185.739 185.674…185.952
+proof term: 91 nodes, kernel 301641 ns/node
 
 proof heads            count
 OfNat.ofNat                2
@@ -50,11 +50,11 @@ Int.add.match_1   398
 
 exp/1/bits10000:
 phase     kHB       min…max     ms       min…max  Minstr         min…max
-goal    13.77   13.77…13.79   3.13     3.09…3.14  21.946   21.909…22.004
-proof   84.23   84.20…84.27  12.04   12.00…12.22  63.474   63.026…63.590
-kernel 760.29 760.29…760.29  96.65   96.41…97.66 476.555 476.445…476.740
-total  858.29 858.27…858.33 111.84 111.55…113.02 561.974 561.432…562.334
-proof term: 91 nodes, kernel 1062064 ns/node
+goal    13.77   13.77…13.79   3.09     3.08…3.10  22.016   21.855…22.090
+proof   84.23   84.20…84.27  12.01   11.83…12.07  63.446   63.152…63.615
+kernel 760.29 760.29…760.29  92.08   89.85…92.94 476.459 476.399…476.729
+total  858.29 858.27…858.33 107.12 104.77…108.11 562.022 561.574…562.191
+proof term: 91 nodes, kernel 1011890 ns/node
 
 proof heads            count
 OfNat.ofNat                2
@@ -72,11 +72,11 @@ Int.add.match_1  1234
 
 exp/10.1/bits2000:
 phase     kHB       min…max    ms     min…max  Minstr         min…max
-goal     5.52     5.50…5.52  1.17   1.17…1.18   4.128     4.103…4.138
-proof   61.71   61.66…61.75  9.87   9.82…9.88  53.955   53.911…54.009
-kernel 355.91 355.91…355.91 44.66 42.94…46.97 230.955 230.926…230.985
-total  423.13 423.09…423.18 55.72 53.98…57.97 289.046 288.958…289.101
-proof term: 86 nodes, kernel 519348 ns/node
+goal     5.52     5.50…5.52  1.16   1.13…1.20   4.115     4.112…4.139
+proof   61.71   61.66…61.75  9.77   9.71…9.91  53.926   53.906…53.966
+kernel 355.91 355.91…355.91 43.82 42.83…47.33 230.932 230.836…231.016
+total  423.13 423.09…423.18 54.86 53.72…58.40 288.961 288.917…289.037
+proof term: 86 nodes, kernel 509569 ns/node
 
 proof heads                                 count
 Inclusion.IntervalDyadicReal.scientific         2
@@ -94,11 +94,11 @@ Int.add.match_1   609
 
 exp/0.3/bits2000:
 phase     kHB       min…max    ms     min…max  Minstr         min…max
-goal     5.50     5.49…5.51  1.19   1.16…1.21   4.120     4.091…4.127
-proof   61.74   61.72…61.76  9.67   9.61…9.76  50.830   50.765…50.943
-kernel 349.14 349.14…349.14 42.68 42.29…43.11 225.360 225.340…225.362
-total  416.38 416.36…416.41 53.53 53.23…53.95 280.291 280.242…280.384
-proof term: 86 nodes, kernel 496288 ns/node
+goal     5.50     5.49…5.51  1.12   1.10…1.19   4.106     4.089…4.118
+proof   61.74   61.72…61.76  9.50   9.37…9.66  50.910   50.740…51.080
+kernel 349.14 349.14…349.14 41.49 41.32…42.22 225.333 225.330…225.352
+total  416.38 416.36…416.41 52.12 51.82…52.95 280.334 280.174…280.550
+proof term: 86 nodes, kernel 482444 ns/node
 
 proof heads                                 count
 Inclusion.IntervalDyadicReal.scientific         2
