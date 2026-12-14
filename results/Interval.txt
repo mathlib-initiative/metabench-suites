@@ -1,16 +1,16 @@
-Mathlib:   leanprover-community/mathlib4@master, commit 22722ddbd2e0e2cc549ea65e6de6007ccc22644d
+Mathlib:   leanprover-community/mathlib4@master, commit b1d3a32fb0a8ad3d2327a7cf3e05351c0c9cbf97
 MetaBench: commit 441aac67f003ebeacfefecdec0abf86daa1a7c76
 Lean:      leanprover/lean4:v4.37.0-rc2
-Date:      2026-12-07 07:27 UTC
+Date:      2026-12-14 07:37 UTC
 Runner:    aarch64, Neoverse-N2
 
 exp/1/bits100:
 phase     kHB       min…max    ms     min…max Minstr       min…max
-goal     4.85     4.84…4.85  1.06   1.00…1.18  1.426   1.420…1.451
-proof   83.88   83.82…83.89  9.64   8.50…9.95 26.610 26.587…26.640
-kernel 103.04 103.04…103.04 12.80 12.37…13.11 63.148 63.043…63.157
-total  191.76 191.71…191.77 23.57 21.86…24.03 91.177 91.097…91.209
-proof term: 91 nodes, kernel 140625 ns/node
+goal     4.85     4.84…4.85  1.00   0.98…1.05  1.426   1.421…1.428
+proof   83.88   83.82…83.89  9.07   8.84…9.42 26.617 26.603…26.680
+kernel 104.11 104.11…104.11 12.19 11.94…12.91 63.776 63.689…63.790
+total  192.83 192.78…192.84 22.25 21.89…23.24 91.807 91.796…91.847
+proof term: 91 nodes, kernel 133988 ns/node
 
 proof heads            count
 OfNat.ofNat                2
@@ -20,19 +20,19 @@ Dyadic.instDecidableLT     1
 Dyadic.instLT              1
 
 kernel unfolds  count
-Int.casesOn       500
-Int.rec           457
-Bool.rec          279
+Int.casesOn       505
+Int.rec           460
+Bool.rec          283
 Nat.rec           185
-Int.add.match_1   148
+Int.add.match_1   149
 
 exp/1/bits1000:
 phase     kHB       min…max    ms     min…max  Minstr         min…max
-goal     5.65     5.65…5.65  1.06   1.02…1.07   2.762     2.755…2.778
-proof   80.94   80.83…80.96  8.28   8.06…8.36  27.266   27.184…27.369
-kernel 255.13 255.13…255.13 27.45 26.92…28.31 155.794 155.697…155.840
-total  341.72 341.61…341.73 36.68 36.17…37.72 185.739 185.674…185.952
-proof term: 91 nodes, kernel 301641 ns/node
+goal     5.65     5.65…5.65  1.16   1.15…1.18   2.764     2.756…2.784
+proof   80.94   80.83…80.96  9.31   8.88…9.43  27.192   27.152…27.341
+kernel 256.20 256.20…256.20 31.05 30.40…31.16 156.414 156.318…156.470
+total  342.79 342.68…342.80 41.52 40.46…41.72 186.380 186.276…186.595
+proof term: 91 nodes, kernel 341212 ns/node
 
 proof heads            count
 OfNat.ofNat                2
@@ -42,19 +42,19 @@ Dyadic.instDecidableLT     1
 Dyadic.instLT              1
 
 kernel unfolds  count
-Int.casesOn      1341
-Int.rec          1194
-Bool.rec          744
+Int.casesOn      1346
+Int.rec          1197
+Bool.rec          748
 Nat.rec           463
-Int.add.match_1   398
+Int.add.match_1   399
 
 exp/1/bits10000:
 phase     kHB       min…max     ms       min…max  Minstr         min…max
-goal    13.77   13.77…13.79   3.09     3.08…3.10  22.016   21.855…22.090
-proof   84.23   84.20…84.27  12.01   11.83…12.07  63.446   63.152…63.615
-kernel 760.29 760.29…760.29  92.08   89.85…92.94 476.459 476.399…476.729
-total  858.29 858.27…858.33 107.12 104.77…108.11 562.022 561.574…562.191
-proof term: 91 nodes, kernel 1011890 ns/node
+goal    13.77   13.77…13.79   3.28     3.24…3.34  21.983   21.956…22.119
+proof   84.23   84.20…84.27  13.05   12.81…13.16  63.476   63.082…63.521
+kernel 761.36 761.36…761.36 112.86 108.31…114.39 477.073 476.980…477.378
+total  859.36 859.34…859.41 128.92 124.71…130.72 562.437 562.236…562.837
+proof term: 91 nodes, kernel 1240207 ns/node
 
 proof heads            count
 OfNat.ofNat                2
@@ -64,19 +64,19 @@ Dyadic.instDecidableLT     1
 Dyadic.instLT              1
 
 kernel unfolds  count
-Int.casesOn      4110
-Int.rec          3625
-Bool.rec         2330
+Int.casesOn      4115
+Int.rec          3628
+Bool.rec         2334
 Nat.rec          1404
-Int.add.match_1  1234
+Int.add.match_1  1235
 
 exp/10.1/bits2000:
 phase     kHB       min…max    ms     min…max  Minstr         min…max
-goal     5.52     5.50…5.52  1.16   1.13…1.20   4.115     4.112…4.139
-proof   61.71   61.66…61.75  9.77   9.71…9.91  53.926   53.906…53.966
-kernel 355.91 355.91…355.91 43.82 42.83…47.33 230.932 230.836…231.016
-total  423.13 423.09…423.18 54.86 53.72…58.40 288.961 288.917…289.037
-proof term: 86 nodes, kernel 509569 ns/node
+goal     5.52     5.50…5.52  1.24   1.21…1.25   4.113     4.110…4.129
+proof   61.71   61.66…61.75 10.48 10.38…10.56  53.941   53.940…53.971
+kernel 357.23 357.23…357.23 47.32 46.97…48.13 231.615 231.521…231.669
+total  424.45 424.41…424.50 58.91 58.66…59.85 289.668 289.583…289.756
+proof term: 86 nodes, kernel 550214 ns/node
 
 proof heads                                 count
 Inclusion.IntervalDyadicReal.scientific         2
@@ -86,19 +86,19 @@ Bool.true                                       1
 Dyadic                                          1
 
 kernel unfolds  count
-Int.casesOn      1929
-Int.rec          1678
-Bool.rec         1092
+Int.casesOn      1934
+Int.rec          1681
+Bool.rec         1096
 Nat.rec           675
-Int.add.match_1   609
+Int.add.match_1   610
 
 exp/0.3/bits2000:
 phase     kHB       min…max    ms     min…max  Minstr         min…max
-goal     5.50     5.49…5.51  1.12   1.10…1.19   4.106     4.089…4.118
-proof   61.74   61.72…61.76  9.50   9.37…9.66  50.910   50.740…51.080
-kernel 349.14 349.14…349.14 41.49 41.32…42.22 225.333 225.330…225.352
-total  416.38 416.36…416.41 52.12 51.82…52.95 280.334 280.174…280.550
-proof term: 86 nodes, kernel 482444 ns/node
+goal     5.50     5.49…5.51  1.26   1.23…1.30   4.107     4.105…4.152
+proof   61.74   61.72…61.76 10.20 10.14…10.35  50.837   50.726…50.983
+kernel 350.46 350.46…350.46 45.44 44.72…45.72 226.029 225.959…226.036
+total  417.70 417.68…417.74 57.09 56.15…57.26 280.968 280.791…281.154
+proof term: 86 nodes, kernel 528393 ns/node
 
 proof heads                                 count
 Inclusion.IntervalDyadicReal.scientific         2
@@ -108,9 +108,9 @@ Bool.true                                       1
 Dyadic                                          1
 
 kernel unfolds  count
-Int.casesOn      1921
-Int.rec          1666
-Bool.rec          980
+Int.casesOn      1926
+Int.rec          1669
+Bool.rec          984
 Nat.rec           609
-Int.add.match_1   605
+Int.add.match_1   606
 
