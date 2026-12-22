@@ -38,6 +38,6 @@ run_lean() {
 for module in $("$root/imports.sh" --in "$local_modules" "$mathlib" "$local_modules" "$suite"); do
   out="$root/.lake/build/${module%.lean}.olean"
   mkdir -p "$(dirname "$out")"
-  run_lean -o "$out" "$local_modules/$module"
+  run_lean --root="$local_modules" -o "$out" "$local_modules/$module"
 done
 run_lean -DElab.async=false -Dbench.instructions=true "--load-dynlib=$dynlib" "$suite" "$@"
