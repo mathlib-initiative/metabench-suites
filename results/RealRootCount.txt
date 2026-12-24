@@ -1,0 +1,578 @@
+Mathlib:   paulcadman/mathlib4@root-count-tactic-on-theory, commit ec724f7dae799411efcb68d4e378adb6506c03af
+MetaBench: commit ef7fa79cfac2deb2d31bd59cc92163dac417fde3
+Lean:      leanprover/lean4:v4.38.0-rc2
+Date:      2026-12-24 16:21 UTC
+Runner:    aarch64, Neoverse-N2
+
+rootcount/sparse/10:
+phase      kHB         min…max     ms       min…max  Minstr         min…max
+goal    347.42   347.18…347.53  27.85   27.64…28.53 101.403 101.144…101.549
+proof  1075.64 1075.23…1075.84  97.69   94.56…98.02 359.219 358.711…359.541
+kernel  520.85   520.85…520.85  50.56   49.17…51.04 284.505 284.426…284.639
+total  1943.91 1943.31…1944.22 176.35 171.37…177.27 745.272 744.382…745.480
+proof term: 5868 nodes, kernel 8616 ns/node
+
+proof heads count
+HAdd.hAdd     173
+HMul.hMul     162
+OfNat.ofNat    95
+congrArg       93
+Eq             77
+
+kernel unfolds count
+List.rec        1386
+Int.casesOn     1010
+Int.rec          985
+List.casesOn     880
+Add.add          655
+
+rootcount/sparse/20:
+phase      kHB         min…max     ms       min…max   Minstr           min…max
+goal    342.58   342.43…342.77  27.75   27.53…28.43  100.115   100.003…100.386
+proof  1412.95 1412.66…1413.09 120.11 117.41…121.52  474.876   474.521…475.233
+kernel 1168.15 1168.15…1168.15 110.51 108.76…113.77  634.425   634.307…634.775
+total  2923.74 2923.34…2923.87 259.39 255.45…262.10 1209.624 1209.368…1209.654
+proof term: 7901 nodes, kernel 13987 ns/node
+
+proof heads count
+HAdd.hAdd     264
+HMul.hMul     244
+List.cons     227
+OfNat.ofNat   187
+instOfNat     154
+
+kernel unfolds count
+List.rec        4331
+Int.casesOn     3098
+Int.rec         3022
+List.casesOn    2858
+Add.add         1528
+
+rootcount/sparse/30:
+phase      kHB         min…max     ms       min…max   Minstr           min…max
+goal    572.13   572.03…572.48  45.32   44.58…45.43  166.886   166.701…167.166
+proof  2023.18 2022.92…2023.74 173.58 171.09…174.16  732.260   732.022…733.458
+kernel 2037.26 2037.26…2037.26 212.63 206.58…218.47 1108.410 1108.134…1108.700
+total  4632.51 4632.31…4633.48 430.10 424.73…435.51 2007.645 2006.927…2009.034
+proof term: 11960 nodes, kernel 17778 ns/node
+
+proof heads count
+List.cons     408
+OfNat.ofNat   398
+HAdd.hAdd     397
+HMul.hMul     372
+instOfNat     353
+
+kernel unfolds  count
+List.rec         7854
+Int.casesOn      6070
+Int.rec          6010
+List.casesOn     5232
+Int.add.match_1  2864
+
+rootcount/sparse/40:
+phase      kHB         min…max     ms       min…max   Minstr           min…max
+goal    572.25   572.07…572.49  45.24   44.27…46.17  167.026   166.862…167.198
+proof  2572.46 2572.25…2572.88 219.73 218.03…221.97 1022.204 1021.866…1022.613
+kernel 3092.57 3092.57…3092.57 327.71 321.96…334.88 1680.384 1679.989…1681.529
+total  6237.21 6236.92…6237.94 593.62 588.38…598.22 2869.584 2869.276…2870.591
+proof term: 15063 nodes, kernel 21756 ns/node
+
+proof heads count
+List.cons     644
+OfNat.ofNat   601
+instOfNat     557
+HAdd.hAdd     503
+HMul.hMul     468
+
+kernel unfolds  count
+List.rec        12635
+Int.casesOn      9651
+Int.rec          9575
+List.casesOn     8495
+Int.add.match_1  4581
+
+rootcount/sparse/60:
+phase      kHB         min…max     ms       min…max   Minstr           min…max
+goal    572.24   572.16…572.33  45.08   44.09…45.52  167.016   166.969…167.111
+proof  3789.67 3789.62…3789.78 321.71 321.39…322.97 1767.500 1766.995…1771.339
+kernel 5339.37 5339.37…5339.37 583.63 575.63…590.01 2887.467 2886.729…2888.364
+total  9701.25 9701.16…9701.46 951.73 942.43…958.46 4822.499 4820.865…4825.757
+proof term: 20551 nodes, kernel 28399 ns/node
+
+proof heads count
+List.cons    1165
+OfNat.ofNat   984
+instOfNat     940
+HAdd.hAdd     685
+HMul.hMul     630
+
+kernel unfolds  count
+List.rec        23337
+Int.casesOn     17090
+Int.rec         16955
+List.casesOn    16089
+Int.add.match_1  8174
+
+rootcount/sparse/80:
+phase       kHB           min…max      ms         min…max   Minstr           min…max
+goal     572.24     572.12…572.60   45.05     44.25…46.19  166.082   166.015…166.375
+proof   5471.16   5470.82…5472.42  475.46   472.36…519.62 3066.161 3064.708…3067.596
+kernel  7646.44   7646.44…7646.44  903.49   889.19…920.81 4136.718 4135.462…4137.525
+total  13689.84 13689.38…13691.30 1432.33 1409.87…1468.46 7368.843 7367.801…7370.711
+proof term: 26114 nodes, kernel 34598 ns/node
+
+proof heads count
+List.cons    1632
+OfNat.ofNat  1375
+instOfNat    1331
+HAdd.hAdd     871
+HMul.hMul     796
+
+kernel unfolds  count
+List.rec        34169
+Int.casesOn     24921
+Int.rec         24764
+List.casesOn    23725
+Int.add.match_1 11962
+
+rootcount/sparse/100:
+phase       kHB           min…max      ms         min…max    Minstr             min…max
+goal     572.42     572.03…572.60   44.72     43.77…45.03   166.215     165.998…166.316
+proof   7905.98   7904.86…7906.56  710.29   707.66…713.00  5304.622   5302.991…5306.299
+kernel 10356.76 10356.76…10356.76 1242.46 1191.52…1259.71  5610.658   5609.477…5615.044
+total  18835.04 18834.04…18835.75 1997.11 1942.95…2015.03 11082.022 11079.509…11087.488
+proof term: 32568 nodes, kernel 38150 ns/node
+
+proof heads count
+List.cons    2145
+OfNat.ofNat  1871
+instOfNat    1826
+HAdd.hAdd    1069
+HMul.hMul     974
+
+kernel unfolds  count
+List.rec        46588
+Int.casesOn     34558
+Int.rec         34436
+List.casesOn    32270
+Int.add.match_1 16617
+
+rootcount/factors/3:
+phase     kHB       min…max    ms     min…max  Minstr         min…max
+goal   139.05 138.89…139.16 12.90 12.70…13.17  40.404   40.339…40.480
+proof  573.90 573.37…574.09 54.93 54.69…56.45 185.089 184.821…185.565
+kernel 226.88 226.88…226.88 23.90 23.05…24.38 125.313 125.130…125.419
+total  939.83 939.14…940.12 91.81 90.48…93.19 350.821 350.466…351.465
+proof term: 3940 nodes, kernel 6066 ns/node
+
+proof heads  count
+HMul.hMul      101
+HAdd.hAdd       96
+Eq              67
+congrArg        58
+DFunLike.coe    53
+
+kernel unfolds count
+List.rec         305
+HAdd.hAdd        282
+Add.add          280
+Int.casesOn      214
+Mul.mul          213
+
+rootcount/factors/6:
+phase      kHB         min…max     ms       min…max  Minstr         min…max
+goal    331.77   331.59…332.02  27.46   26.63…27.87  96.889   96.857…97.127
+proof   917.48   917.36…917.64  85.50   84.15…85.74 309.151 309.070…309.314
+kernel  460.86   460.86…460.86  44.73   43.49…44.97 251.172 251.119…251.267
+total  1710.03 1709.81…1710.52 157.37 155.01…158.45 657.338 657.099…657.521
+proof term: 9467 nodes, kernel 4725 ns/node
+
+proof heads  count
+HMul.hMul      307
+HAdd.hAdd      271
+Eq             169
+DFunLike.coe   161
+congrArg       149
+
+kernel unfolds count
+List.rec         739
+HAdd.hAdd        601
+Int.casesOn      600
+Add.add          599
+Int.rec          583
+
+rootcount/factors/9:
+phase      kHB         min…max     ms       min…max   Minstr           min…max
+goal    602.76   602.31…603.08  47.25   46.95…48.71  176.391   176.182…176.578
+proof  1252.85 1252.77…1253.14 115.62 115.36…116.53  441.416   441.039…442.526
+kernel  786.27   786.27…786.27  76.83   76.60…77.04  425.247   425.183…425.281
+total  2641.86 2641.35…2642.49 239.73 239.31…241.78 1043.202 1042.677…1044.287
+proof term: 17509 nodes, kernel 4388 ns/node
+
+proof heads  count
+HMul.hMul      626
+HAdd.hAdd      518
+Eq             328
+DFunLike.coe   316
+congrArg       275
+
+kernel unfolds count
+List.rec        1331
+Int.casesOn     1179
+Int.rec         1142
+HAdd.hAdd        997
+Add.add          995
+
+rootcount/factors/12:
+phase      kHB         min…max     ms       min…max   Minstr           min…max
+goal    953.13   953.02…953.47  73.42   71.43…73.66  279.264   278.847…279.926
+proof  1600.57 1600.51…1600.76 146.93 145.95…149.45  588.555   588.120…589.108
+kernel 1210.12 1210.12…1210.12 121.20 119.60…122.70  652.277   652.218…652.713
+total  3763.92 3763.66…3764.10 341.29 337.43…345.82 1520.497 1519.467…1521.155
+proof term: 28072 nodes, kernel 4317 ns/node
+
+proof heads  count
+HMul.hMul     1048
+HAdd.hAdd      839
+Eq             538
+DFunLike.coe   518
+congrArg       434
+
+kernel unfolds count
+List.rec        2107
+Int.casesOn     1931
+Int.rec         1907
+Mul.mul         1568
+HMul.hMul       1524
+
+rootcount/small/5:
+phase      kHB         min…max    ms     min…max  Minstr         min…max
+goal    121.99   121.89…122.05 11.68 11.48…11.91  35.420   35.336…35.441
+proof   663.75   663.47…664.49 63.43 62.36…64.40 209.995 209.416…210.336
+kernel  231.48   231.48…231.48 23.37 23.19…23.92 128.072 128.009…128.290
+total  1017.20 1016.83…1018.01 98.71 97.40…99.69 373.379 372.825…373.910
+proof term: 3343 nodes, kernel 6991 ns/node
+
+proof heads count
+HAdd.hAdd      86
+HMul.hMul      78
+congrArg       52
+Eq             47
+Eq.trans       42
+
+kernel unfolds count
+List.rec         390
+Add.add          277
+HAdd.hAdd        277
+Int.casesOn      251
+Int.rec          239
+
+rootcount/small/8:
+phase      kHB         min…max     ms       min…max  Minstr         min…max
+goal    245.07   244.93…245.48  21.43   21.08…21.60  71.757   71.514…72.045
+proof   872.12   871.81…872.54  79.85   79.36…81.61 281.855 281.465…282.388
+kernel  397.15   397.15…397.15  37.51   37.06…38.32 217.917 217.871…218.145
+total  1514.33 1513.90…1515.17 138.79 138.20…141.41 571.299 571.183…572.295
+proof term: 4643 nodes, kernel 8078 ns/node
+
+proof heads count
+HAdd.hAdd     132
+HMul.hMul     122
+congrArg       71
+OfNat.ofNat    66
+Eq             61
+
+kernel unfolds count
+List.rec         970
+Int.casesOn      698
+Int.rec          680
+List.casesOn     605
+Add.add          475
+
+rootcount/small/15:
+phase      kHB         min…max     ms       min…max   Minstr           min…max
+goal    445.56   445.38…445.69  36.88   36.32…37.10  129.541   129.403…129.787
+proof  1286.88 1286.58…1287.06 113.63 113.29…116.20  430.758   430.473…431.373
+kernel  866.38   866.38…866.38  81.13   80.67…81.67  471.977   471.840…472.252
+total  2598.89 2598.34…2599.01 231.36 231.08…234.75 1032.249 1032.101…1033.229
+proof term: 7509 nodes, kernel 10804 ns/node
+
+proof heads count
+HAdd.hAdd     236
+HMul.hMul     223
+OfNat.ofNat   155
+List.cons     149
+instOfNat     113
+
+kernel unfolds count
+List.rec        2819
+Int.casesOn     2099
+Int.rec         2052
+List.casesOn    1827
+Add.add         1092
+
+rootcount/repeated/7:
+phase      kHB         min…max     ms       min…max  Minstr         min…max
+goal    234.33   233.93…234.43  20.47   20.09…20.90  68.930   68.870…69.078
+proof   981.22   980.57…981.63  90.73   88.76…92.33 332.029 331.665…332.352
+kernel  428.82   428.82…428.82  40.83   40.15…41.86 232.524 232.504…232.612
+total  1644.37 1643.62…1644.88 151.55 150.45…153.55 633.539 633.119…633.968
+proof term: 8139 nodes, kernel 5017 ns/node
+
+proof heads                        count
+HAdd.hAdd                            242
+HMul.hMul                            224
+congrArg                             121
+Eq                                   119
+Mathlib.Tactic.Ring.Common.mul_add   116
+
+kernel unfolds count
+List.rec         681
+Int.casesOn      532
+Int.rec          516
+HAdd.hAdd        471
+Add.add          469
+
+rootcount/rational/4:
+phase      kHB         min…max     ms       min…max  Minstr         min…max
+goal    181.67   181.63…181.96  17.14   16.77…17.38  53.546   53.503…53.716
+proof   682.71   682.17…682.84  66.69   65.26…67.33 219.182 219.094…219.580
+kernel  261.23   261.23…261.23  25.97   25.25…26.26 143.902 143.878…143.965
+total  1125.61 1125.04…1126.02 109.66 107.94…110.50 416.693 416.583…417.157
+proof term: 4055 nodes, kernel 6405 ns/node
+
+proof heads  count
+HMul.hMul       99
+HAdd.hAdd       98
+Eq              62
+congrArg        62
+DFunLike.coe    51
+
+kernel unfolds count
+List.rec         432
+Add.add          296
+HAdd.hAdd        296
+Int.casesOn      271
+List.casesOn     267
+
+rootcount/int/2:
+phase     kHB       min…max    ms     min…max  Minstr         min…max
+goal    64.08   63.98…64.14  6.63   6.38…6.78  18.446   18.401…18.540
+proof  492.59 492.25…492.75 47.33 46.77…48.14 154.740 154.526…154.904
+kernel 167.66 167.66…167.66 16.96 16.80…17.39  93.066   93.022…93.159
+total  724.36 723.89…724.41 71.25 70.13…72.07 266.299 266.010…266.437
+proof term: 2424 nodes, kernel 6998 ns/node
+
+proof heads  count
+HAdd.hAdd       50
+HMul.hMul       42
+Eq              38
+congrArg        34
+DFunLike.coe    28
+
+kernel unfolds count
+List.rec         205
+Add.add          183
+HAdd.hAdd        183
+OfNat.ofNat      142
+Mul.mul          137
+
+rootcount/lehmer/10:
+phase      kHB         min…max     ms       min…max  Minstr         min…max
+goal    490.83   490.69…491.10  40.01   38.88…40.79 144.978 144.886…145.813
+proof   947.02   946.90…947.13  88.80   86.72…90.38 322.714 322.364…323.002
+kernel  570.11   570.11…570.11  55.55   53.86…55.90 311.880 311.813…311.981
+total  2007.86 2007.73…2008.22 184.97 179.46…186.71 779.849 779.216…780.568
+proof term: 5173 nodes, kernel 10738 ns/node
+
+proof heads count
+HAdd.hAdd     168
+HMul.hMul     123
+OfNat.ofNat    91
+List.cons      85
+instOfNat      70
+
+kernel unfolds count
+List.rec        1577
+Int.casesOn     1185
+Int.rec         1155
+List.casesOn    1008
+Add.add          653
+
+rootcount/cyclotomic/48:
+phase       kHB           min…max      ms         min…max   Minstr           min…max
+goal    5102.43   5101.90…5104.51  387.21   379.99…392.46 1531.073 1529.626…1533.692
+proof   3494.98   3494.78…3495.22  314.66   310.70…320.66 1520.244 1519.061…1522.318
+kernel  6535.03   6535.03…6535.03  736.12   691.57…744.49 3547.978 3546.822…3549.943
+total  15132.49 15131.71…15134.52 1438.67 1394.73…1451.13 6599.900 6597.223…6603.334
+proof term: 30949 nodes, kernel 23785 ns/node
+
+proof heads                        count
+List.cons                           1310
+OfNat.ofNat                         1296
+HAdd.hAdd                           1264
+instOfNat                           1249
+Mathlib.Tactic.Ring.Common.mul_add   867
+
+kernel unfolds  count
+List.rec        24674
+Int.casesOn     20598
+Int.rec         20451
+List.casesOn    16566
+Int.add.match_1  9807
+
+rootcount/klein/60:
+phase      kHB         min…max     ms       min…max   Minstr           min…max
+goal    716.06   715.66…716.38  56.65   55.35…57.50  208.758   208.624…208.912
+proof  3546.79 3546.59…3546.83 310.66 304.12…313.27 1349.324 1347.561…1350.574
+kernel 4264.17 4264.17…4264.17 425.34 400.90…437.71 2234.132 2233.216…2235.065
+total  8527.03 8526.43…8527.37 787.50 761.92…805.87 3792.184 3790.821…3793.080
+proof term: 40536 nodes, kernel 10493 ns/node
+
+proof heads                                count
+HAdd.hAdd                                   1593
+HMul.hMul                                   1559
+List.cons                                    795
+Mathlib.Tactic.Ring.Common.mul_add           735
+Mathlib.Tactic.Ring.Common.add_pf_zero_add   549
+
+kernel unfolds count
+List.rec       17625
+List.casesOn   12533
+Int.casesOn     8636
+Int.rec         8321
+Add.add         6430
+
+rootcount/ioo/sparse/20:
+phase      kHB         min…max     ms       min…max   Minstr           min…max
+goal    380.35   380.20…380.40  32.88   32.71…33.17  111.247   111.201…111.304
+proof  1467.09 1466.97…1467.36 138.27 136.31…141.21  510.152   508.858…510.523
+kernel 1539.79 1539.79…1539.79 154.66 153.56…155.18  832.752   832.687…833.660
+total  3387.17 3387.14…3387.38 326.16 323.26…328.89 1454.105 1453.734…1454.457
+proof term: 8266 nodes, kernel 18710 ns/node
+
+proof heads count
+HAdd.hAdd     264
+HMul.hMul     247
+List.cons     227
+OfNat.ofNat   190
+instOfNat     154
+
+kernel unfolds count
+List.rec        5293
+Int.casesOn     5171
+Int.rec         5111
+List.casesOn    3216
+Mul.mul         2435
+
+rootcount/ioo/sparse/40:
+phase      kHB         min…max     ms       min…max   Minstr           min…max
+goal    610.34   609.99…610.48  49.81   49.47…51.04  178.350   178.300…178.565
+proof  2624.06 2623.77…2624.54 232.87 230.05…234.53 1047.958 1046.655…1049.293
+kernel 4187.31 4187.31…4187.31 491.81 454.61…502.61 2270.987 2270.324…2271.042
+total  7421.53 7421.16…7422.32 773.96 737.29…785.01 3496.582 3496.046…3498.775
+proof term: 15428 nodes, kernel 31878 ns/node
+
+proof heads count
+List.cons     644
+OfNat.ofNat   604
+instOfNat     557
+HAdd.hAdd     503
+HMul.hMul     471
+
+kernel unfolds count
+Int.casesOn    15852
+Int.rec        15806
+List.rec       15518
+List.casesOn    9599
+Mul.mul         7703
+
+rootcount/ioo/sparse/80:
+phase       kHB           min…max      ms         min…max   Minstr           min…max
+goal     610.28     610.16…610.41   49.73     48.52…50.58  177.115   177.030…177.472
+proof   5522.96   5522.67…5523.39  493.81   488.74…502.98 3103.502 3100.991…3192.657
+kernel 10558.60 10558.60…10558.60 1281.95 1268.32…1299.42 5705.667 5705.268…5709.388
+total  16691.72 16691.54…16692.39 1821.93 1811.80…1852.12 8987.194 8984.707…9075.397
+proof term: 26479 nodes, kernel 48414 ns/node
+
+proof heads count
+List.cons    1632
+OfNat.ofNat  1378
+instOfNat    1331
+HAdd.hAdd     871
+HMul.hMul     799
+
+kernel unfolds count
+List.rec       41782
+Int.casesOn    41519
+Int.rec        41408
+List.casesOn   26689
+Mul.mul        19618
+
+rootcount/ioo/factors/6:
+phase      kHB         min…max     ms       min…max  Minstr         min…max
+goal    449.86   449.72…450.00  37.36   36.81…37.66 130.490 130.300…130.592
+proof   993.92   993.82…994.01  96.81  96.19…100.29 336.425 335.584…336.564
+kernel  529.99   529.99…529.99  51.62   50.77…52.21 288.692 288.591…288.776
+total  1973.80 1973.53…1973.91 185.79 184.11…189.15 755.608 754.672…755.768
+proof term: 9903 nodes, kernel 5213 ns/node
+
+proof heads  count
+HMul.hMul      308
+HAdd.hAdd      271
+Eq             169
+DFunLike.coe   161
+congrArg       150
+
+kernel unfolds count
+Int.casesOn      925
+Int.rec          911
+List.rec         875
+HAdd.hAdd        715
+Add.add          713
+
+rootcount/ioo/factors/12:
+phase      kHB         min…max     ms       min…max   Minstr           min…max
+goal   1075.88 1075.64…1076.32  83.21   83.11…85.68  314.681   314.574…315.051
+proof  1677.21 1677.10…1677.42 158.51 157.10…159.54  617.135   616.429…618.550
+kernel 1402.91 1402.91…1402.91 141.46 140.03…143.90  756.942   756.763…757.210
+total  4156.00 4155.64…4156.47 383.39 380.84…389.12 1688.857 1688.155…1690.333
+proof term: 28508 nodes, kernel 4962 ns/node
+
+proof heads  count
+HMul.hMul     1049
+HAdd.hAdd      839
+Eq             538
+DFunLike.coe   518
+congrArg       435
+
+kernel unfolds count
+Int.casesOn     2940
+Int.rec         2922
+List.rec        2552
+Mul.mul         2076
+HMul.hMul       2034
+
+rootcount/ioo/lehmer/10:
+phase      kHB         min…max     ms       min…max   Minstr           min…max
+goal    521.65   521.49…521.81  42.26   41.96…43.33  154.547   154.224…154.772
+proof  1218.70 1218.56…1218.76 115.22 113.71…119.33  411.247   410.851…411.408
+kernel  816.66   816.66…816.66  77.37   76.51…80.86  443.182   443.123…443.254
+total  2556.97 2556.77…2557.17 234.84 233.28…243.52 1008.976 1008.211…1009.435
+proof term: 5808 nodes, kernel 13321 ns/node
+
+proof heads count
+HAdd.hAdd     168
+HMul.hMul     125
+OfNat.ofNat    93
+List.cons      85
+instOfNat      73
+
+kernel unfolds count
+Int.casesOn     2064
+Int.rec         2041
+List.rec        1897
+Mul.mul         1203
+HMul.hMul       1183
+
