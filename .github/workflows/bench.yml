@@ -5,19 +5,25 @@ run-name: ${{ inputs.suite || 'all' }}, ${{ inputs.mathlib_repo }}@${{ inputs.ma
 
 on:
   workflow_dispatch:
-    inputs:
+    inputs: &inputs
       suite:
         description: A comma-separated list of suites to run (e.g. Det,Rank,Interval/Exp). Set to empty to run all suites.
+        type: string
         default: ''
       mathlib_repo:
         description: Mathlib repository, as owner/name
+        type: string
         default: leanprover-community/mathlib4
       mathlib_ref:
         description: Branch, tag or sha in that repository
+        type: string
         default: master
       metabench_ref:
         description: Branch, tag or sha of MetaBench
+        type: string
         default: main
+  workflow_call:
+    inputs: *inputs
 
 env:
   SUITE: ${{ inputs.suite }}

@@ -8,10 +8,5 @@ on:
 
 jobs:
   bench:
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    steps:
-      - run: gh workflow run bench.yml --repo "$GITHUB_REPOSITORY"
-        env:
-          GH_TOKEN: ${{ github.token }}
+    uses: ./.github/workflows/bench.yml
+    secrets: inherit
