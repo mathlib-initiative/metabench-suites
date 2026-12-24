@@ -1,16 +1,16 @@
-Mathlib:   leanprover-community/mathlib4@master, commit a86f3034188fae782b43d2296b591edb936dfd4e
-MetaBench: commit 441aac67f003ebeacfefecdec0abf86daa1a7c76
+Mathlib:   leanprover-community/mathlib4@master, commit 61e98f632101feebd747533ec2eaa116c1c7bd25
+MetaBench: commit ef7fa79cfac2deb2d31bd59cc92163dac417fde3
 Lean:      leanprover/lean4:v4.38.0-rc2
-Date:      2026-12-24 11:00 UTC
-Runner:    aarch64, Neoverse-N2
+Date:      2026-12-24 14:59 UTC
+Runner:    aarch64, Neoverse-V3
 
 primality/curve25519-p:
 phase     kHB       min…max    ms     min…max  Minstr         min…max
-goal    22.33   22.32…22.38  2.32   2.11…2.39   6.108     6.079…6.137
-proof  272.83 272.73…272.95 31.29 31.26…31.72 122.650 122.169…122.802
-kernel   0.01     0.01…0.01 48.11 47.16…49.46 313.382 313.319…313.778
-total  295.16 295.06…295.29 81.99 80.74…83.04 442.244 442.029…442.344
-proof term: 3348 nodes, kernel 14369 ns/node
+goal    22.33   22.32…22.38  1.59   1.57…1.62   6.124     6.082…6.138
+proof  272.83 272.73…272.95 16.50 16.17…16.53 122.656 122.181…122.672
+kernel 500.67 500.67…500.67 35.33 35.17…36.24 313.373 313.301…313.721
+total  795.83 795.72…795.95 53.45 53.06…54.34 442.112 441.984…442.264
+proof term: 3348 nodes, kernel 10552 ns/node
 
 proof heads    count
 Membership.mem    89
@@ -27,12 +27,12 @@ Decidable.decide  1496
 Nat.decEq         1408
 
 primality/p384-p:
-phase     kHB       min…max     ms       min…max  Minstr         min…max
-goal    83.20   83.20…83.44   6.87     6.77…7.01  23.140   23.038…23.207
-proof  368.71 368.53…368.77  42.48   42.18…43.56 181.468 180.551…181.505
-kernel   0.01     0.01…0.01  85.27   84.40…85.81 546.766 546.641…546.806
-total  451.97 451.74…452.19 134.62 133.35…136.12 751.360 750.230…751.405
-proof term: 4563 nodes, kernel 18687 ns/node
+phase      kHB         min…max    ms     min…max  Minstr         min…max
+goal     83.20     83.20…83.44  4.06   3.96…4.12  23.087   23.040…23.184
+proof   368.71   368.53…368.77 22.72 22.57…23.07 181.339 180.462…181.392
+kernel  824.94   824.94…824.94 67.29 66.15…68.05 546.775 546.599…547.067
+total  1276.90 1276.67…1277.13 93.96 92.85…94.89 751.298 750.101…751.516
+proof term: 4563 nodes, kernel 14748 ns/node
 
 proof heads    count
 Membership.mem   133
@@ -49,12 +49,12 @@ Decidable.decide  2556
 Nat.decEq         2423
 
 primality/m521:
-phase     kHB       min…max     ms       min…max   Minstr           min…max
-goal    22.38   22.32…22.46   2.53     2.48…2.55    6.096       6.080…6.157
-proof  452.26 452.21…452.43  56.90   56.29…57.53  304.573   304.049…304.776
-kernel   0.01     0.01…0.01 197.95 196.30…198.78 1295.149 1294.843…1295.278
-total  474.71 474.60…474.76 257.23 255.76…258.82 1605.891 1605.223…1606.023
-proof term: 4940 nodes, kernel 40072 ns/node
+phase      kHB         min…max     ms       min…max   Minstr           min…max
+goal     22.38     22.32…22.46   1.66     1.60…1.70    6.095       6.070…6.160
+proof   452.26   452.21…452.43  32.98   32.68…33.16  304.613   304.138…304.734
+kernel 1537.73 1537.73…1537.73 173.28 171.98…173.95 1294.998 1294.869…1295.707
+total  2012.44 2012.33…2012.48 207.87 206.81…208.39 1605.892 1605.093…1606.482
+proof term: 4940 nodes, kernel 35077 ns/node
 
 proof heads    count
 Membership.mem   167
@@ -71,12 +71,12 @@ Decidable.decide  5041
 Bool.casesOn      4893
 
 primality/factorial-154:
-phase     kHB       min…max     ms       min…max   Minstr           min…max
-goal     1.08     1.08…1.09   0.46     0.44…0.49    0.356       0.355…0.357
-proof  184.69 184.66…184.74  61.70   61.55…61.96  577.074   577.033…577.140
-kernel   0.01     0.01…0.01 489.02 463.65…506.37 3629.707 3629.686…3629.824
-total  185.79 185.75…185.83 551.46 525.70…568.40 4207.135 4207.107…4207.294
-proof term: 2304 nodes, kernel 212246 ns/node
+phase      kHB         min…max     ms       min…max   Minstr           min…max
+goal      1.08       1.08…1.09   0.37     0.35…0.38    0.355       0.355…0.357
+proof   184.69   184.66…184.74  47.06   46.99…47.12  577.079   576.986…577.332
+kernel 2359.21 2359.21…2359.21 431.92 429.48…435.30 3629.718 3629.702…3629.796
+total  2544.99 2544.95…2545.03 479.38 476.85…482.73 4207.153 4207.053…4207.406
+proof term: 2304 nodes, kernel 187466 ns/node
 
 proof heads                         count
 Mathlib.Meta.NormNum.minFacHelper_3    86
@@ -93,12 +93,12 @@ Decidable.decide  8228
 Nat.decEq         8192
 
 primality/gf-46-512:
-phase    kHB     min…max     ms       min…max   Minstr           min…max
-goal   22.43 22.40…22.47   2.51     2.47…2.53    6.107       6.099…6.132
-proof  36.42 36.40…36.44  55.47   55.46…55.59  589.101   589.057…589.165
-kernel  0.01   0.01…0.01 279.67 278.27…282.93 2926.565 2926.547…2926.762
-total  58.85 58.83…58.87 337.66 336.21…341.05 3521.837 3521.735…3521.951
-proof term: 395 nodes, kernel 708033 ns/node
+phase     kHB       min…max     ms       min…max   Minstr           min…max
+goal    22.43   22.40…22.47   1.58     1.56…1.63    6.105       6.084…6.128
+proof   36.42   36.40…36.44  46.70   46.65…46.81  589.058   589.024…589.102
+kernel 414.16 414.16…414.16 227.26 226.88…227.62 2926.566 2926.545…2926.608
+total  473.00 472.98…473.02 275.55 275.13…276.04 3521.736 3521.708…3521.783
+proof term: 395 nodes, kernel 575350 ns/node
 
 proof heads                          count
 Eq.refl                                 13
@@ -115,12 +115,12 @@ Mul.mul         1438
 Bool.rec        1427
 
 primality/proth-5-5947:
-phase    kHB     min…max      ms         min…max    Minstr             min…max
-goal   31.67 31.61…31.72    3.25       3.20…3.30     8.685         8.643…8.689
-proof  45.97 45.94…45.98  277.17   276.81…277.41  3331.561   3331.414…3331.914
-kernel  0.01   0.01…0.01 1790.45 1789.11…1794.58 20724.136 20723.261…20724.619
-total  77.62 77.57…77.70 2070.85 2069.82…2075.14 24064.584 24063.465…24064.954
-proof term: 447 nodes, kernel 4005490 ns/node
+phase     kHB       min…max      ms         min…max    Minstr             min…max
+goal    31.67   31.61…31.72    2.04       2.02…2.08     8.673         8.642…8.693
+proof   45.97   45.94…45.98  237.35   237.04…238.40  3331.601   3331.358…3331.903
+kernel 856.15 856.15…856.15 1479.35 1474.50…1495.04 20724.109 20723.411…20734.565
+total  933.76 933.72…933.85 1718.59 1714.59…1734.73 24064.704 24063.655…24074.636
+proof term: 447 nodes, kernel 3309513 ns/node
 
 proof heads                          count
 Eq.refl                                 13
